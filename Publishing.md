@@ -1,4 +1,4 @@
-This page is for maintainers of cosmwasm-js only.
+This page is for maintainers of CosmJS only.
 
 ## How to publish to npm
 
