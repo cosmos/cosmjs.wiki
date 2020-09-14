@@ -1,3 +1,15 @@
+## How do I...
+ * Create various unsigned Cosmos Hub transactions?
+ * Sign an unsigned transaction when I have a mnemonic phrase? (12 word? 24 word?)
+ * Sign an unsigned transaction when I have a private key?
+ * Submit a signed transaction to a Cosmos Hub endpoint?
+ * Create a multi-sig signature on an unsigned transaction?
+ * Query state from a Cosmos Hub module using the legacy REST endpoint?
+ * Query state from a Cosmos Hub module using the gRPC endpoint?
+ * Query state from a custom module using the legacy REST endpoint?
+ * Query state from a custom module using the gRPC endpoint?
+
+
 ## Calculating transaction IDs
 
 If you have a list of complete transactions like this
