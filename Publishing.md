@@ -7,6 +7,14 @@ This page is for maintainers of CosmJS only.
 3. Run `./scripts/add_nonces.sh && git add packages/ && git commit -m "Add nonces"`
 4. Run `./node_modules/.bin/lerna publish` or for pre-releases run `./node_modules/.bin/lerna publish --dist-tag next` and select a pre-release version
 
+## Copy "next" version to "latest" for newly added packages
+
+```
+for p in cosmwasm-launchpad cosmwasm-stargate stargate proto-signing;
+  do npm dist-tag add @cosmjs/$p@$(npm view @cosmjs/$p@next version) latest;
+done
+```
+
 ## Remove npm tag
 
 When no current pre-release exists, the `next` tag should be deleted:
