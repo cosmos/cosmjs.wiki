@@ -8,6 +8,7 @@
  * Query state from a Cosmos Hub module using the gRPC endpoint?
  * Query state from a custom module using the legacy REST endpoint?
  * Query state from a custom module using the gRPC endpoint?
+ * Make it easier to submit multiple messages in a single transaction?
 
 
 ## Calculating transaction IDs
