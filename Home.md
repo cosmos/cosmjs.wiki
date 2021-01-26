@@ -1,1 +1,1 @@
-Welcome to the cosmwasm-js wiki!
+Welcome to the CosmJS Wiki!
