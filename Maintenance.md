@@ -22,3 +22,20 @@ When no current pre-release exists, the `next` tag should be deleted:
 ```
 $ ./node_modules/.bin/lerna exec --no-private -- npm dist-tag rm "\$LERNA_PACKAGE_NAME" next
 ```
+
+## Update ts-proto
+
+1. Install the new version of ts-proto using yarn
+2. Download proto files
+   ```
+   for p in cosmwasm-stargate stargate proto-signing; do
+     (cd "packages/$p" && yarn get-proto);
+   done
+   ```
+3. Regenerate TS files
+   ```
+   for p in cosmwasm-stargate stargate proto-signing; do
+     (cd "packages/$p" && yarn define-proto);
+   done
+   ```
+4. Revert path issues (see https://github.com/cosmos/cosmjs/issues/656)
