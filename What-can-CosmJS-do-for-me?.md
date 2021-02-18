@@ -54,3 +54,18 @@ const addressData = new Sha256(fromBase64(pubkey.value)).digest().slice(0, 20);
 const address = toHex(addressData).toUpperCase();
 console.log(address); // 0C0A3D4E86CD4B104BF2972851647161074D1BB8
 ```
+
+## Derive Ethereum public key from private key
+
+```ts
+import { fromHex, toHex } from "@cosmjs/encoding";
+import { keccak256, Secp256k1 } from "@cosmjs/crypto";
+
+const keypair = await Secp256k1.makeKeypair(fromHex("1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db"));
+toHex(keypair.pubkey) // 04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64
+
+const compressed = Secp256k1.compressPubkey(keypair.pubkey);
+toHex(compressed) // 02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd0
+
+const address = `0x${toHex(keccak256(keypair.pubkey.slice(1)).slice(-20))}`; // 0x71cb05ee1b1f506ff321da3dac38f25c0c9ce6e1
+```
