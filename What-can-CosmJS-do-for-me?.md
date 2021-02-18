@@ -61,7 +61,8 @@ console.log(address); // 0C0A3D4E86CD4B104BF2972851647161074D1BB8
 import { fromHex, toHex } from "@cosmjs/encoding";
 import { keccak256, Secp256k1 } from "@cosmjs/crypto";
 
-const keypair = await Secp256k1.makeKeypair(fromHex("1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db"));
+const privkey = fromHex("1da6847600b0ee25e9ad9a52abbd786dd2502fa4005dd5af9310b7cc7a3b25db");
+const keypair = await Secp256k1.makeKeypair(privkey);
 toHex(keypair.pubkey) // 04b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4843bfd04829ae61cdba4b3b1978ac5fc64f5cc2f4350e35a108a9c9a92a81200a60cd64
 
 const compressed = Secp256k1.compressPubkey(keypair.pubkey);
