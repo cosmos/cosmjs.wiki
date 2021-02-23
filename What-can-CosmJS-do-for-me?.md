@@ -43,14 +43,14 @@ console.log(transactionId); // 697D4B1394AEFB95676E775236600D2A60FC87593114316DA
 Given a consensus pubkey like `coralvalconspub1zcjduepqafdn8uprnsr35ptz653409ar3ft6uuu065f33f42fee67s67k3lqud5zqu`, this derives an address in the Tendermint format. This is used e.g. in `"proposer_address": "A8C66A16AC1FF07B390504D0DB211128440754F1"` from `/blockchain` of Tendermint RPC.
 
 ```ts
-import { Sha256 } from "@cosmjs/crypto";
+import { sha256 } from "@cosmjs/crypto";
 import { fromBase64, toHex } from "@cosmjs/encoding";
 import { decodeBech32Pubkey } from "@cosmjs/launchpad";
 
 const pubkey = decodeBech32Pubkey(
   "coralvalconspub1zcjduepqafdn8uprnsr35ptz653409ar3ft6uuu065f33f42fee67s67k3lqud5zqu",
 );
-const addressData = new Sha256(fromBase64(pubkey.value)).digest().slice(0, 20);
+const addressData = sha256(fromBase64(pubkey.value)).slice(0, 20);
 const address = toHex(addressData).toUpperCase();
 console.log(address); // 0C0A3D4E86CD4B104BF2972851647161074D1BB8
 ```
