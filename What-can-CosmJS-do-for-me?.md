@@ -57,19 +57,24 @@ console.log(address); // 0C0A3D4E86CD4B104BF2972851647161074D1BB8
 
 ## Derive valconspub and valcons from base64 encoded pubkey
 
-The `*valconspub1*` addresses are simple bech32 encoded pubkeys. `*valcons1*` are bech32 encoded Tendermint addresses,
-which are derived differently than Cosmos SDK addresses.
+The `*valconspub1*` identifiers are bech32 encoded Amino pubkeys. Usually Ed25519 is used for consensus (=Tendermint) keypairs. But this can change.
+`*valcons1*` are bech32 encoded Tendermint addresses, which are derived differently than Cosmos SDK addresses.
 
 ```ts
 import { sha256 } from "@cosmjs/crypto";
 import { Bech32, fromBase64 } from "@cosmjs/encoding";
+import { encodeBech32Pubkey } from "@cosmjs/launchpad";
 
-// base64 encoded Ed25519 pubkey from genesis
-const ed25519PubkeyRaw = fromBase64("iARPJIXVwen//D6qB5CoQT1KrTK7ffGOkIstFF3KIgk=");
+// Ed25519 pubkey from genesis
+const pubkey = {
+  type: "tendermint/PubKeyEd25519",
+  value: "iARPJIXVwen//D6qB5CoQT1KrTK7ffGOkIstFF3KIgk=",
+};
 
-const bech32Pubkey = Bech32.encode("regen:valconspub", ed25519PubkeyRaw);
-console.log(bech32Pubkey); // regen:valconspub13qzy7fy96hq7nllu864q0y9ggy754tfjhd7lrr5s3vk3ghw2ygysqxxu2q
+const bech32Pubkey = encodeBech32Pubkey(pubkey, "regen:valconspub");
+console.log(bech32Pubkey); // regen:valconspub1zcjduepq3qzy7fy96hq7nllu864q0y9ggy754tfjhd7lrr5s3vk3ghw2ygyspmhej4
 
+const ed25519PubkeyRaw = fromBase64(pubkey.value);
 const addressData = sha256(ed25519PubkeyRaw).slice(0, 20);
 const bech32Address = Bech32.encode("regen:valcons", addressData);
 console.log(bech32Address); // regen:valcons14y3uv3g3fp5k473qtdenmn5cv89y2s5nz7cshu
