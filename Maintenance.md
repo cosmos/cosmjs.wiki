@@ -10,7 +10,7 @@ This page is for maintainers of CosmJS only.
 ## Copy "next" version to "latest" for newly added packages
 
 ```
-for p in cosmwasm-launchpad cosmwasm-stargate stargate proto-signing ledger-amino;
+for p in [package1] [package2] [...];
   do npm dist-tag add @cosmjs/$p@$(npm view @cosmjs/$p@next version) latest;
 done
 ```
