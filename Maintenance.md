@@ -2,11 +2,16 @@ This page is for maintainers of CosmJS only.
 
 ## How to publish to npm
 
+**One-time setup**
+
+1. Login using `npm login`
+
+**For every release**
+
 1. Update `CHANGELOG.md` (see https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c).
-2. Login using `npm login`
-3. Run `git clean -xdf && yarn install && yarn build`
-4. Run `./scripts/add_nonces.sh && git add packages/ && git commit -m "Add nonces"`
-5. Run `./node_modules/.bin/lerna publish` or for pre-releases run `./node_modules/.bin/lerna publish --dist-tag next` and select a pre-release version
+2. Run `git clean -xdf && yarn install && yarn build`
+3. Run `./scripts/add_nonces.sh && git add packages/ && git commit -m "Add nonces"`
+4. Run `./node_modules/.bin/lerna publish` or for pre-releases run `./node_modules/.bin/lerna publish --dist-tag next` and select a pre-release version
 
 ## Copy "next" version to "latest" for newly added packages
 
