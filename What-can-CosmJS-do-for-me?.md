@@ -38,6 +38,21 @@ const transactionId = toHex(transactionHash).toUpperCase();
 console.log(transactionId); // 697D4B1394AEFB95676E775236600D2A60FC87593114316DA4238EE0DEC1EC88
 ```
 
+## Deriving a Cosmos Hub address from a public key
+
+Given a secp256k1 public key, this gives you a Cosmos Hub address:
+
+```ts
+import { pubkeyToAddress } from "@cosmjs/amino";
+
+const pubkey = {
+  type: "tendermint/PubKeySecp256k1",
+  value: "AtQaCqFnshaZQp6rIkvAPyzThvCvXSDO+9AzbxVErqJP",
+};
+const address = pubkeyToAddress(pubkey, "cosmos");
+console.log(address); // cosmos1h806c7khnvmjlywdrkdgk2vrayy2mmvf9rxk2r
+```
+
 ## Deriving a Tendermint address from a consensus pubkey
 
 Given a consensus pubkey like `coralvalconspub1zcjduepqafdn8uprnsr35ptz653409ar3ft6uuu065f33f42fee67s67k3lqud5zqu`, this derives an address in the Tendermint format. This is used e.g. in `"proposer_address": "A8C66A16AC1FF07B390504D0DB211128440754F1"` from `/blockchain` of Tendermint RPC.
