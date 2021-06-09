@@ -110,3 +110,17 @@ toHex(compressed) // 02b9e72dfd423bcf95b3801ac93f4392be5ff22143f9980eb78b3a860c4
 
 const address = `0x${toHex(keccak256(keypair.pubkey.slice(1)).slice(-20))}`; // 0x71cb05ee1b1f506ff321da3dac38f25c0c9ce6e1
 ```
+
+## Compress secp256k1 public key
+
+Cosmos SDK expects compressed secp256k1 public keys. Those are 33 bytes long, starting with 0x02 or 0x03. If you have an uncompressed pubkey key from an external source, you con compress it.
+
+```
+import { fromHex, toHex } from "@cosmjs/encoding";
+import { Secp256k1 } from "@cosmjs/crypto";
+
+// Uncompressed format (65 bytes, starting with 0x04)
+const pubkey = fromHex("044f04181eeba35391b858633a765c4a0c189697b40d216354d50890d350c7029013b587a681e836cc187a8164b98a5848a2b89b3173315fdd0740d5032e259cd5");
+const compressed = Secp256k1.compressPubkey(pubkey);
+console.log(toHex(compressed)); // 034f04181eeba35391b858633a765c4a0c189697b40d216354d50890d350c70290
+```
