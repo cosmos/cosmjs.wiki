@@ -115,7 +115,7 @@ const address = `0x${toHex(keccak256(keypair.pubkey.slice(1)).slice(-20))}`; // 
 
 Cosmos SDK expects compressed secp256k1 public keys. Those are 33 bytes long, starting with 0x02 or 0x03. If you have an uncompressed pubkey key from an external source, you con compress it.
 
-```
+```ts
 import { fromHex, toHex } from "@cosmjs/encoding";
 import { Secp256k1 } from "@cosmjs/crypto";
 
