@@ -29,6 +29,10 @@ When no current pre-release exists, the `next` tag should be deleted:
 $ ./node_modules/.bin/lerna exec --no-private -- npm dist-tag rm "\$LERNA_PACKAGE_NAME" next
 ```
 
+## Upgrade yarn
+
+1. `yarn set version latest`
+
 ## Update ts-proto
 
 1. Install the new version of ts-proto using yarn
