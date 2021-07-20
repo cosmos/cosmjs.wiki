@@ -32,6 +32,8 @@ $ ./node_modules/.bin/lerna exec --no-private -- npm dist-tag rm "\$LERNA_PACKAG
 ## Upgrade yarn
 
 1. `yarn set version latest`
+2. Check: `yarn --version`
+3. Ensure lockfile is up-to-date: `yarn install`
 
 ## Update ts-proto
 
