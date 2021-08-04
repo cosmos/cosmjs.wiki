@@ -1,5 +1,20 @@
 This page is for maintainers of CosmJS only.
 
+## How to publish to npm (Yarn 2; CosmJS 0.26+)
+
+**One-time setup**
+
+1. Login using `npm login`
+
+**For every release**
+
+1. Update `CHANGELOG.md` (see https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c).
+2. Run `git clean -xdf && yarn install && yarn build`
+3. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
+4. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
+5. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
+6. Either pre-release `yarn workspaces foreach exec yarn npm publish --tag next` or stable release `yarn workspaces foreach exec yarn npm publish`
+
 ## How to publish to npm
 
 **One-time setup**
