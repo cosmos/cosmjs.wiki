@@ -13,7 +13,7 @@ This page is for maintainers of CosmJS only.
 3. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
 4. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
 5. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
-6. Either pre-release `yarn workspaces foreach exec yarn npm publish --tag next` or stable release `yarn workspaces foreach exec yarn npm publish`
+6. Either pre-release `yarn workspaces foreach --no-private exec yarn npm publish --tag next` or stable release `yarn workspaces foreach --no-private exec yarn npm publish`
 
 ## How to publish to npm
 
