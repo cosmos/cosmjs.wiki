@@ -4,7 +4,7 @@ This page is for maintainers of CosmJS only.
 
 **One-time setup**
 
-1. Login using `npm login`
+1. Login using `yarn npm login --publish`
 
 **For every release**
 
