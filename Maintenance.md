@@ -14,6 +14,7 @@ This page is for maintainers of CosmJS only.
 4. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
 5. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
 6. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
+7. `git push && git push --tags`
 
 ## How to publish to npm
 
