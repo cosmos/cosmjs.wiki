@@ -124,3 +124,31 @@ const pubkey = fromHex("044f04181eeba35391b858633a765c4a0c189697b40d216354d50890
 const compressed = Secp256k1.compressPubkey(pubkey);
 console.log(toHex(compressed)); // 034f04181eeba35391b858633a765c4a0c189697b40d216354d50890d350c70290
 ```
+
+## Parse Cosmos SDK Decimal type
+
+Given a delegation rewards response like
+
+```
+{
+  rewards: [
+    {
+      validatorAddress: 'junovaloper1juczud9nep06t0khghvm643hf9usw45r23gsmr',
+      reward: [Array]
+    }
+  ],
+  total: [ { denom: 'ujuno', amount: '1519872422095573900000' } ]
+}
+```
+
+you can use CosmJS to parse the amount in a human readable representation **without loosing precision** as follows:
+
+```ts
+import { Decimal } from "@cosmjs/math";
+
+const amount = Decimal.fromAtomics("1519872422095573900000", 18);
+console.log(amount.toString()); // "1519.8724220955739"
+console.log(amount.atomics); // "1519872422095573900000"
+console.log(amount.fractionalDigits); // 18
+console.log(amount.toFloatApproximation()); // 1519.872422095574 (please note the rounding in the last position!)
+```
