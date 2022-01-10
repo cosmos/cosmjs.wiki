@@ -8,7 +8,7 @@ This page is for maintainers of CosmJS only.
 
 **For every release**
 
-1. Update `CHANGELOG.md` (see https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c).
+1. Update `CHANGELOG.md` and ensure it is properly formatted (see [fc676968ee](https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c)). We will commit this in step 5.
 2. Run `git clean -xdf ./packages && yarn install && yarn build`
 3. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
 4. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
