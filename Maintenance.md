@@ -18,7 +18,7 @@ This page is for maintainers of CosmJS only.
 
 **On a x86_64 machine**
 
-9. Run `git clean -xdf ./packages && yarn install && yarn build && docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
+9. Run `docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
 10. Publush faucet: `docker push "confio/faucet:$NEW_COSMJS_VERSION"`
 
 ## How to publish to npm
