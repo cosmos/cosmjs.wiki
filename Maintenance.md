@@ -8,14 +8,18 @@ This page is for maintainers of CosmJS only.
 
 **For every release**
 
-1. Update `CHANGELOG.md` and ensure it is properly formatted (see [fc676968ee](https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c)). We will commit this in step 5.
-2. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
-3. Run `git clean -xdf ./packages && yarn install && yarn build && docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
-4. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
-5. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
-6. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
-7. Publush faucet: `docker push "confio/faucet:$NEW_COSMJS_VERSION"`
+2. Update `CHANGELOG.md` and ensure it is properly formatted (see [fc676968ee](https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c)). We will commit this in step 5.
+3. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
+4. Run `git clean -xdf ./packages && yarn install && yarn build`
+5. `yarn workspaces foreach exec yarn version --immediate "$NEW_COSMJS_VERSION"`
+6. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
+7. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
 8. `git push && git push --tags`
+
+**On a x86_64 machine**
+
+9. Run `git clean -xdf ./packages && yarn install && yarn build && docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
+10. Publush faucet: `docker push "confio/faucet:$NEW_COSMJS_VERSION"`
 
 ## How to publish to npm
 
