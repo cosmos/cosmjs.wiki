@@ -18,8 +18,10 @@ This page is for maintainers of CosmJS only.
 
 **On a x86_64 machine**
 
-9. Run `docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
-10. Publush faucet: `docker push "confio/faucet:$NEW_COSMJS_VERSION"`
+9. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
+10. `git fetch --all && git checkout "v$NEW_COSMJS_VERSION"`
+11. Run `docker build -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile .`
+12. Publish faucet: `docker push "confio/faucet:$NEW_COSMJS_VERSION"`
 
 ## How to publish to npm
 
