@@ -20,7 +20,13 @@ This page is for maintainers of CosmJS only.
 
 9. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
 10. `git fetch --all && git checkout "v$NEW_COSMJS_VERSION"`
-11. Build and publish docker image: `docker build --pull -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile . && docker push "confio/faucet:$NEW_COSMJS_VERSION"`
+11. Build, test and publish docker image:
+    ```
+    docker build --pull -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile . \
+      && docker run --rm "confio/faucet:$NEW_COSMJS_VERSION" version \
+      && docker run --rm "confio/faucet:$NEW_COSMJS_VERSION" generate \
+      && docker push "confio/faucet:$NEW_COSMJS_VERSION"
+    ```
 
 ## How to publish to npm
 
