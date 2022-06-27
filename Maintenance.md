@@ -28,26 +28,11 @@ This page is for maintainers of CosmJS only.
       && docker push "confio/faucet:$NEW_COSMJS_VERSION"
     ```
 
-## How to publish to npm
+## Yarn
 
-**One-time setup**
+### Upgrade yarn
 
-1. Login using `npm login`
-
-**For every release**
-
-1. Update `CHANGELOG.md` (see https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c).
-2. Run `git clean -xdf && yarn install && yarn build`
-3. Run `./scripts/add_nonces.sh && git add packages/ && git commit -m "Add nonces"`
-4. Run `./node_modules/.bin/lerna publish` or for pre-releases run `./node_modules/.bin/lerna publish --dist-tag next` and select a pre-release version
-
-## Copy "next" version to "latest" for newly added packages
-
-```
-for p in [package1] [package2] [...];
-  do npm dist-tag add @cosmjs/$p@$(npm view @cosmjs/$p@next version) latest;
-done
-```
+`yarn set version latest`
 
 ## Remove npm tag
 
