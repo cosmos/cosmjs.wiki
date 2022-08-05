@@ -18,7 +18,7 @@ This page is for maintainers of CosmJS only.
 
 **On a x86_64 machine**
 
-9. `export NEW_COSMJS_VERSION="0.26.0-alpha1"`
+9. `export NEW_COSMJS_VERSION="0.26.0-alpha.1"`
 10. `git fetch --all && git checkout "v$NEW_COSMJS_VERSION"`
 11. Build, test and publish docker image:
     ```
