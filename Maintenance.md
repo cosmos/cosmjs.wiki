@@ -12,7 +12,7 @@ This page is for maintainers of CosmJS only.
 3. `export NEW_COSMJS_VERSION="0.26.0-alpha.1"`
 4. Run `git clean -xdf ./packages && yarn install && yarn build`
 5. `yarn workspaces foreach --all exec 'yarn version --immediate "$NEW_COSMJS_VERSION"'`
-6. `git add . && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
+6. `git add CHANGELOG.md packages/ && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
 7. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
 8. `git push && git push --tags`
 
