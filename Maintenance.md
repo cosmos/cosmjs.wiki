@@ -10,11 +10,14 @@ This page is for maintainers of CosmJS only.
 
 2. Update `CHANGELOG.md` and ensure it is properly formatted (see [fc676968ee](https://github.com/cosmos/cosmjs/commit/fc676968ee295d764e213dac52cc46dd5bc6299c)). We will commit this in step 5.
 3. `export NEW_COSMJS_VERSION="0.26.0-alpha.1"`
-4. Run `git clean -xdf ./packages && yarn install && yarn build`
-5. `yarn workspaces foreach --all exec 'yarn version --immediate "$NEW_COSMJS_VERSION"'`
-6. `git add CHANGELOG.md packages/ && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"`
-7. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
-8. `git push && git push --tags`
+4. Run
+   ```
+   git clean -xdf ./packages && yarn install && yarn build \
+     && yarn workspaces foreach --all exec 'yarn version --immediate "$NEW_COSMJS_VERSION"' \
+     && git add CHANGELOG.md packages/ && git commit -m "Set version $NEW_COSMJS_VERSION" && git tag "v$NEW_COSMJS_VERSION"
+   ```
+5. Either pre-release `yarn publish-next` or stable release `yarn publish-latest`
+6. `git push && git push --tags`
 
 **On a x86_64 machine**
 
