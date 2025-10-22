@@ -19,11 +19,11 @@ This page is for maintainers of CosmJS only.
    ```
 5. Publish to npm using one of
 
-   | Release type   | Command                 | npm tag              |
-   | -------------- | ----------------------- | -------------------- |
-   | Latest stable  | `yarn publish-latest`   | `latest`             |
-   | Pre-release    | `yarn publish-next`     | `next`               |
-   | Backport       | `yarn publish-backport` | `backports-unsorted` |
+   | Release type   | Command                  | npm tag              |
+   | -------------- | ------------------------ | -------------------- |
+   | Latest stable  | `yarn publish-latest`    | `latest`             |
+   | Pre-release    | `yarn publish-next`      | `next`               |
+   | Backport       | `yarn publish-backports` | `backports-unsorted` |
 
 6. `git push && git push --tags`
 
