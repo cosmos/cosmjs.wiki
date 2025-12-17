@@ -27,18 +27,6 @@ This page is for maintainers of CosmJS only.
 
 6. `git push && git push --tags`
 
-**On a x86_64 machine**
-
-9. `export NEW_COSMJS_VERSION="0.26.0-alpha.1"`
-10. `git fetch --all && git checkout "v$NEW_COSMJS_VERSION"`
-11. Build, test and publish docker image:
-    ```
-    docker build --pull --platform linux/amd64 -t "confio/faucet:$NEW_COSMJS_VERSION" -f packages/faucet/Dockerfile . \
-      && docker run --rm "confio/faucet:$NEW_COSMJS_VERSION" version \
-      && docker run --rm "confio/faucet:$NEW_COSMJS_VERSION" generate \
-      && docker push "confio/faucet:$NEW_COSMJS_VERSION"
-    ```
-
 ## Yarn
 
 ### Upgrade yarn
