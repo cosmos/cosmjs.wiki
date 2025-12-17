@@ -1,6 +1,6 @@
 This page is for maintainers of CosmJS only.
 
-## How to publish to npm (Yarn 2; CosmJS 0.26+)
+## How to publish a new release
 
 **One-time setup**
 
@@ -43,7 +43,9 @@ This page is for maintainers of CosmJS only.
 
 ### Upgrade yarn
 
-`yarn set version latest`
+1. `yarn set version latest`
+2. Check: `yarn --version`
+3. Ensure lockfile and pnp files are up-to-date: `yarn install`
 
 ## Remove npm tag
 
@@ -53,25 +55,4 @@ When no current pre-release exists, the `next` tag should be deleted:
 $ ./node_modules/.bin/lerna exec --no-private -- npm dist-tag rm "\$LERNA_PACKAGE_NAME" next
 ```
 
-## Upgrade yarn
-
-1. `yarn set version latest`
-2. Check: `yarn --version`
-3. Ensure lockfile is up-to-date: `yarn install`
-
-## Update ts-proto
-
-1. Install the new version of ts-proto using yarn
-2. Download proto files
-   ```
-   for p in cosmwasm-stargate stargate proto-signing; do
-     (cd "packages/$p" && yarn get-proto);
-   done
-   ```
-3. Regenerate TS files
-   ```
-   for p in cosmwasm-stargate stargate proto-signing; do
-     (cd "packages/$p" && yarn define-proto);
-   done
-   ```
-4. Revert path issues (see https://github.com/cosmos/cosmjs/issues/656)
+**TODO: Update. Lerne is not used anymore. I can't easily find a replacement for $LERNA_PACKAGE_NAME but we can probably get it with jq from package.json**
